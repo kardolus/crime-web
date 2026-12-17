@@ -50,6 +50,9 @@ spec:
   startingDeadlineSeconds: 3600
   jobTemplate:
     spec:
+      # A finished job is removed after three days: a failed one stays long enough to be read,
+      # and no longer sits in Grafana as a warning for good (2026-12-17).
+      ttlSecondsAfterFinished: 259200
       backoffLimit: 2
       activeDeadlineSeconds: 3600   # room for one ~15 min Socrata retry window per pod
       template:
@@ -91,6 +94,9 @@ spec:
   startingDeadlineSeconds: 3600
   jobTemplate:
     spec:
+      # A finished job is removed after three days: a failed one stays long enough to be read,
+      # and no longer sits in Grafana as a warning for good (2026-12-17).
+      ttlSecondsAfterFinished: 259200
       # retry pods resume from the ingest_checkpoint table, so extra retries cost no rework;
       # the deadline covers ~1h of pulling plus a few ~15 min outage waits
       backoffLimit: 3
